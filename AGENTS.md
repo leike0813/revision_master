@@ -1,4 +1,4 @@
-# review_master （学术论文审稿意见回复大师）
+# revision_master （学术论文审稿意见回复大师）
 
 ## 项目背景
 
@@ -32,7 +32,7 @@
 ## 你该做什么
 
 - 本文档仅是一份宏观指导，距离可供 Agent 实施的详细指令（SKILL.md）还有不小距离
-- 你的任务是，基于目前的宏观指令，生成符合 Open Agent Skills 规范的 Skill 包。本项目 Skill 包的发布目录为 `review-master` （与 Skill 名称一致）
+- 你的任务是，基于目前的宏观指令，生成符合 Open Agent Skills 规范的 Skill 包。本项目 Skill 包的发布目录为 `revision-master` （与 Skill 名称一致）
 - 本项目是 Agent Skill 开发项目，其核心是用自然语言（面向LLM的语言风格）编写 Skill 包的核心指令文件 `SKILL.md`，明确 Skill 的输入/输出格式、任务目标/非目标、关键约束、执行流程
 - 为实现 Skill 的既定目的，可以适当地编写 Python 脚本，用于在 Skill 执行过程中将一部分确定性的、重复性大的业务逻辑从 Agent LLM 的职责中 offload。不过需要注意，所有编写的脚本都需要在 `SKILL.md` 中显式说明其用途、调用方法和调用时机。
 
@@ -55,4 +55,4 @@
 
 ## 维护约束
 
-- 修改 `review-master/SKILL.md` 时，必须同步检查并更新 `review-master/assets/runtime/skill-runtime-digest.md`
+- 修改 `revision-master/SKILL.md` 时，必须同步检查并更新 `revision-master/assets/runtime/skill-runtime-digest.md`

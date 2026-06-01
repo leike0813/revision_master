@@ -1,6 +1,6 @@
 # Style Profile
 
-这是从 `review-master.db` 渲染出的 Stage 2 风格画像视图。数据库真源是 `style_profiles` 与 `style_profile_rules`。后续阶段会把它作为稿件与回复信写作的基线提示。
+这是从 `revision-master.db` 渲染出的 Stage 2 风格画像视图。数据库真源是 `style_profiles` 与 `style_profile_rules`。后续阶段会把它作为稿件与回复信写作的基线提示。
 
 ## manuscript
 

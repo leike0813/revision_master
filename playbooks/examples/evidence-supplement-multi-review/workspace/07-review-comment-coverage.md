@@ -1,6 +1,6 @@
 # Review Comment Coverage
 
-这是从 `review-master.db` 渲染出的 Stage 3 覆盖率审阅视图。数据库真源是 `review_comment_source_documents`、`raw_thread_source_spans` 和 `raw_thread_atomic_links`。用户应通过它检查原始审稿意见的抽取是否锚定到准确的原文 offset，并核对每个高亮片段映射到的 `thread_id` 与 `comment_id`。
+这是从 `revision-master.db` 渲染出的 Stage 3 覆盖率审阅视图。数据库真源是 `review_comment_source_documents`、`raw_thread_source_spans` 和 `raw_thread_atomic_links`。用户应通过它检查原始审稿意见的抽取是否锚定到准确的原文 offset，并核对每个高亮片段映射到的 `thread_id` 与 `comment_id`。
 
 ## 图例
 

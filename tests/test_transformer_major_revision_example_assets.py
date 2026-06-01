@@ -48,7 +48,7 @@ def test_transformer_major_revision_runtime_example_structure() -> None:
         "reference/degradation-traceability.md",
         "inputs/review-comments.md",
         "inputs/manuscript/main.tex",
-        "workspace/review-master.db",
+        "workspace/revision-master.db",
         "workspace/10-supplement-intake-plan.md",
         "workspace/06-thread-to-atomic-mapping.md",
         "workspace/17-final-assembly-checklist.md",

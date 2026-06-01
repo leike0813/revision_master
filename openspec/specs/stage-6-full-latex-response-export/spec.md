@@ -1,7 +1,7 @@
 # stage-6-full-latex-response-export Specification
 
 ## Purpose
-TBD - created by archiving change stabilize-review-master-runtime-digest-and-stage-6-export-path. Update Purpose after archive.
+TBD - created by archiving change stabilize-revision-master-runtime-digest-and-stage-6-export-path. Update Purpose after archive.
 ## Requirements
 ### Requirement: response_latex must be a compilable LaTeX document
 

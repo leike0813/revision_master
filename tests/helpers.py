@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = ROOT / "review-master" / "scripts"
+SCRIPTS_DIR = ROOT / "revision-master" / "scripts"
 INIT_SCRIPT = SCRIPTS_DIR / "init_artifact_workspace.py"
 GATE_SCRIPT = SCRIPTS_DIR / "gate_and_render_workspace.py"
 EXPORT_SCRIPT = SCRIPTS_DIR / "export_manuscript_variants.py"

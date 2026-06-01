@@ -1,6 +1,6 @@
 # Manuscript Revision Guide
 
-这是从 `review-master.db` 渲染出的 Stage 5 稿件修改指南。它把已确认策略卡派生成可执行的 Stage 6 revision backlog。
+这是从 `revision-master.db` 渲染出的 Stage 5 稿件修改指南。它把已确认策略卡派生成可执行的 Stage 6 revision backlog。
 
 ## `atomic_001`
 

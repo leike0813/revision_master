@@ -53,7 +53,7 @@ def test_failure_recovery_example_structure() -> None:
         "user-supplements/round-2-good/seed-stability-figure.svg",
         "user-supplements/round-2-good/stability-results.csv",
         "user-supplements/round-2-good/supplement-note.md",
-        "workspace/review-master.db",
+        "workspace/revision-master.db",
         "workspace/10-supplement-intake-plan.md",
         "workspace/response-strategy-cards/atomic_004.md",
         "outputs/response-letter.tex",
@@ -86,7 +86,7 @@ def test_failure_recovery_assets_explain_mismatch_and_final_workspace_replays(tm
     assert "\\end{document}" in response_latex
 
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
     payload = run_python_script(GATE_SCRIPT, "--artifact-root", str(copied_workspace))
     assert payload["status"] == "ok"
     assert payload["instruction_payload"]["recommended_next_action"]["action_id"] == "stage_6_completed"

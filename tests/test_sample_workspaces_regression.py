@@ -16,7 +16,7 @@ def test_sample_workspaces_gate_and_render_regression(tmp_path: Path) -> None:
             ROOT / "playbooks" / "examples" / name / "workspace",
             tmp_path / name,
         )
-        seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
+        seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
         payload = run_python_script(GATE_SCRIPT, "--artifact-root", str(copied_workspace))
         assert payload["status"] == "ok"
         assert payload["artifact_presence"]["supplement_suggestion_plan_view"]["status"] == "present"
@@ -56,7 +56,7 @@ def test_sample_workspace_checklists_use_stage5_draft_columns(tmp_path: Path) ->
             ROOT / "playbooks" / "examples" / name / "workspace",
             tmp_path / name,
         )
-        seed_review_comment_coverage_from_threads(workspace / "review-master.db")
+        seed_review_comment_coverage_from_threads(workspace / "revision-master.db")
         run_python_script(GATE_SCRIPT, "--artifact-root", str(workspace))
         text = (workspace / "17-final-assembly-checklist.md").read_text(encoding="utf-8")
         assert "manuscript_execution_items_done" in text

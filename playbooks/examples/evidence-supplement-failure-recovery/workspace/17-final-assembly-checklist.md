@@ -1,6 +1,6 @@
 # Final Assembly Checklist
 
-这是从 `review-master.db` 渲染出的最终闭环视图。数据库真源是 `comment_completion_status`、`response_thread_action_log_links`、`response_thread_rows`、`working_copy_file_state`、`export_artifacts`、`raw_review_threads` 和 `atomic_comments`。它用于检查 canonical atomic item 是否闭环、reviewer 线程是否被最终 row 覆盖、working manuscript 是否已完成审计，以及最终 response 输出是否就绪。
+这是从 `revision-master.db` 渲染出的最终闭环视图。数据库真源是 `comment_completion_status`、`response_thread_action_log_links`、`response_thread_rows`、`working_copy_file_state`、`export_artifacts`、`raw_review_threads` 和 `atomic_comments`。它用于检查 canonical atomic item 是否闭环、reviewer 线程是否被最终 row 覆盖、working manuscript 是否已完成审计，以及最终 response 输出是否就绪。
 
 ## Atomic 完成表
 
@@ -33,6 +33,6 @@
 | 产物 | 状态 | 输出路径 |
 | --- | --- | --- |
 | latexdiff_manuscript | pending |  |
-| response_latex | ready | /home/joshua/Workspace/Code/Skill/review_master/playbooks/examples/evidence-supplement-failure-recovery/outputs/response-letter.tex |
-| response_markdown | ready | /home/joshua/Workspace/Code/Skill/review_master/playbooks/examples/evidence-supplement-failure-recovery/outputs/response-letter.md |
+| response_latex | ready | /home/joshua/Workspace/Code/Skill/revision_master/playbooks/examples/evidence-supplement-failure-recovery/outputs/response-letter.tex |
+| response_markdown | ready | /home/joshua/Workspace/Code/Skill/revision_master/playbooks/examples/evidence-supplement-failure-recovery/outputs/response-letter.md |
 | working_manuscript | ready | manuscript-copies/working-manuscript |

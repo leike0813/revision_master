@@ -110,8 +110,8 @@ def _prepare_stage5_confirmation_case(db_path: Path, *, confirmed: bool, keep_dr
 
 def test_stage5_unconfirmed_strategy_requests_pending_confirmation(tmp_path: Path) -> None:
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
-    _prepare_stage5_confirmation_case(copied_workspace / "review-master.db", confirmed=False, keep_drafts=False)
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
+    _prepare_stage5_confirmation_case(copied_workspace / "revision-master.db", confirmed=False, keep_drafts=False)
 
     payload = run_python_script(GATE_SCRIPT, "--artifact-root", str(copied_workspace))
 
@@ -129,8 +129,8 @@ def test_stage5_unconfirmed_strategy_requests_pending_confirmation(tmp_path: Pat
 
 def test_stage5_confirmed_strategy_moves_to_author_comment_drafts(tmp_path: Path) -> None:
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
-    _prepare_stage5_confirmation_case(copied_workspace / "review-master.db", confirmed=True, keep_drafts=False)
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
+    _prepare_stage5_confirmation_case(copied_workspace / "revision-master.db", confirmed=True, keep_drafts=False)
 
     payload = run_python_script(GATE_SCRIPT, "--artifact-root", str(copied_workspace))
 
@@ -141,9 +141,9 @@ def test_stage5_confirmed_strategy_moves_to_author_comment_drafts(tmp_path: Path
 
 def test_stage5_unconfirmed_strategy_with_stale_drafts_is_invalid(tmp_path: Path) -> None:
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
-    _prepare_stage5_confirmation_case(copied_workspace / "review-master.db", confirmed=False, keep_drafts=True)
-    with sqlite3.connect(copied_workspace / "review-master.db") as connection:
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
+    _prepare_stage5_confirmation_case(copied_workspace / "revision-master.db", confirmed=False, keep_drafts=True)
+    with sqlite3.connect(copied_workspace / "revision-master.db") as connection:
         connection.execute("DELETE FROM workflow_pending_user_confirmations")
         connection.execute(
             """

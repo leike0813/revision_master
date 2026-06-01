@@ -18,7 +18,7 @@ def test_init_creates_bootstrap_workspace(tmp_path: Path) -> None:
     )
 
     assert payload["status"] == "ok"
-    assert (artifact_root / "review-master.db").exists()
+    assert (artifact_root / "revision-master.db").exists()
     assert (artifact_root / "01-agent-resume.md").exists()
     assert (artifact_root / "03-style-profile.md").exists()
     assert (artifact_root / "07-review-comment-coverage.md").exists()

@@ -14,12 +14,12 @@ from tests.helpers import (
     write_review_comment_coverage_truth,
 )
 
-CAPTURE_SCRIPT = ROOT / "review-master" / "scripts" / "capture_revision_action.py"
+CAPTURE_SCRIPT = ROOT / "revision-master" / "scripts" / "capture_revision_action.py"
 
 
 def test_runtime_digest_and_skill_contract_terms_align() -> None:
-    skill_text = (ROOT / "review-master" / "SKILL.md").read_text(encoding="utf-8")
-    digest_text = (ROOT / "review-master" / "assets" / "runtime" / "skill-runtime-digest.md").read_text(encoding="utf-8")
+    skill_text = (ROOT / "revision-master" / "SKILL.md").read_text(encoding="utf-8")
+    digest_text = (ROOT / "revision-master" / "assets" / "runtime" / "skill-runtime-digest.md").read_text(encoding="utf-8")
 
     for marker in [
         "working_manuscript",
@@ -43,7 +43,7 @@ def test_gate_and_render_happy_path_contract(tmp_path: Path) -> None:
         ROOT / "playbooks" / "examples" / "happy-path-minimal" / "workspace",
         tmp_path / "workspace",
     )
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
     payload = run_python_script(GATE_SCRIPT, "--artifact-root", str(copied_workspace))
 
     assert payload["status"] == "ok"
@@ -74,7 +74,7 @@ def test_capture_revision_action_accepts_agent_owned_semantic_entries(tmp_path: 
         "--working-language",
         "zh-CN",
     )
-    db_path = artifact_root / "review-master.db"
+    db_path = artifact_root / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute(
@@ -177,7 +177,7 @@ def test_stage3_requests_coverage_confirmation_before_stage4(tmp_path: Path) -> 
         "--working-language",
         "zh-CN",
     )
-    db_path = artifact_root / "review-master.db"
+    db_path = artifact_root / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("UPDATE manuscript_summary SET main_entry = 'main.tex', project_shape = 'single_tex', high_risk_areas = 'discussion'")
@@ -397,7 +397,7 @@ def _prepare_stage3_threshold_workspace(tmp_path: Path, *, covered_chars: int, t
         "--working-language",
         "zh-CN",
     )
-    db_path = artifact_root / "review-master.db"
+    db_path = artifact_root / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("UPDATE manuscript_summary SET main_entry = 'main.tex', project_shape = 'single_tex', high_risk_areas = 'discussion'")
@@ -529,7 +529,7 @@ def test_stage3_missing_thread_source_spans_is_blocked(tmp_path: Path) -> None:
         ROOT / "playbooks" / "examples" / "happy-path-minimal" / "workspace",
         artifact_root,
     )
-    db_path = copied_workspace / "review-master.db"
+    db_path = copied_workspace / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute(
@@ -587,7 +587,7 @@ def test_stage3_invalid_source_span_offsets_are_blocked(tmp_path: Path) -> None:
         ROOT / "playbooks" / "examples" / "happy-path-minimal" / "workspace",
         tmp_path / "workspace",
     )
-    db_path = copied_workspace / "review-master.db"
+    db_path = copied_workspace / "revision-master.db"
     seed_review_comment_coverage_from_threads(db_path)
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
@@ -619,7 +619,7 @@ def test_stage3_thread_requires_primary_span(tmp_path: Path) -> None:
         ROOT / "playbooks" / "examples" / "happy-path-minimal" / "workspace",
         tmp_path / "workspace",
     )
-    db_path = copied_workspace / "review-master.db"
+    db_path = copied_workspace / "revision-master.db"
     seed_review_comment_coverage_from_threads(db_path)
     with sqlite3.connect(db_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")

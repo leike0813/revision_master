@@ -1,6 +1,6 @@
 # Agent Resume
 
-这是从 `review-master.db` 渲染出的 Agent 恢复视图。数据库真源是 `resume_brief`、`resume_open_loops`、`resume_recent_decisions`、`resume_must_not_forget`、`workflow_state` 与 `runtime_language_context`。它帮助 Agent 在首次进入、跨 Session 恢复和上下文压缩后重新对齐状态；它不是用户确认工件，也不是可直写真源。
+这是从 `revision-master.db` 渲染出的 Agent 恢复视图。数据库真源是 `resume_brief`、`resume_open_loops`、`resume_recent_decisions`、`resume_must_not_forget`、`workflow_state` 与 `runtime_language_context`。它帮助 Agent 在首次进入、跨 Session 恢复和上下文压缩后重新对齐状态；它不是用户确认工件，也不是可直写真源。
 
 ## 恢复状态
 
@@ -75,7 +75,7 @@
 
 下面是静态 Skill 摘要，用于提醒 Agent 当前 workflow 的核心目标、约束与执行方法。
 
-# review-master Runtime Digest
+# revision-master Runtime Digest
 
 ## Goals
 
@@ -122,7 +122,7 @@
 
 - 必需输入：`manuscript_source`、`review_comments_source`
 - 可选输入：`editor_letter_source`、`user_notes`
-- 运行时真源：`review-master.db`
+- 运行时真源：`revision-master.db`
 - 语言真源：`runtime_language_context`
 - 稿件副本真源：`workspace_manuscript_copies`
 - workspace 本地化覆盖层：`runtime-localization/`

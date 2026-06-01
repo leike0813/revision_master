@@ -9,7 +9,7 @@ from tests.helpers import GATE_SCRIPT, ROOT, copy_tree, run_python_script, seed_
 
 
 EXAMPLE_ROOT = ROOT / "playbooks" / "examples" / "evidence-supplement-failure-recovery"
-SCHEMA_PATH = ROOT / "review-master" / "assets" / "schema" / "review-master-schema.yaml"
+SCHEMA_PATH = ROOT / "revision-master" / "assets" / "schema" / "revision-master-schema.yaml"
 
 
 def _set_stage5_ready(connection: sqlite3.Connection) -> None:
@@ -43,8 +43,8 @@ def test_schema_declares_supplement_tables_as_required_runtime_contract() -> Non
 
 def test_stage5_ready_is_blocked_when_supplement_decision_is_pending(tmp_path: Path) -> None:
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
-    db_path = copied_workspace / "review-master.db"
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
+    db_path = copied_workspace / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         _set_stage5_ready(connection)
         connection.execute("DELETE FROM supplement_landing_links")
@@ -73,8 +73,8 @@ def test_stage5_ready_is_blocked_when_supplement_decision_is_pending(tmp_path: P
 
 def test_stage5_ready_is_blocked_when_accepted_supplement_has_no_landing(tmp_path: Path) -> None:
     copied_workspace = copy_tree(EXAMPLE_ROOT / "workspace", tmp_path / "workspace")
-    seed_review_comment_coverage_from_threads(copied_workspace / "review-master.db")
-    db_path = copied_workspace / "review-master.db"
+    seed_review_comment_coverage_from_threads(copied_workspace / "revision-master.db")
+    db_path = copied_workspace / "revision-master.db"
     with sqlite3.connect(db_path) as connection:
         _set_stage5_ready(connection)
         connection.execute("DELETE FROM supplement_landing_links")

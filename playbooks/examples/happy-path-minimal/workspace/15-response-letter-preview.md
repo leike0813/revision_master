@@ -1,6 +1,6 @@
 # Response Letter Table Preview
 
-This is the final Response Letter Markdown preview rendered from `review-master.db`. Its source of truth is `response_thread_rows`. The final output must preserve one point-to-point table row per original reviewer thread.
+This is the final Response Letter Markdown preview rendered from `revision-master.db`. Its source of truth is `response_thread_rows`. The final output must preserve one point-to-point table row per original reviewer thread.
 
 ## reviewer_1
 

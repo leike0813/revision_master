@@ -26,7 +26,7 @@ Old sentence.
         "--working-language",
         "zh-CN",
     )
-    db_path = artifact_root / "review-master.db"
+    db_path = artifact_root / "revision-master.db"
     marked_root = tmp_path / "marked"
     clean_root = tmp_path / "clean"
 

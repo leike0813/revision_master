@@ -1,6 +1,6 @@
 # Response Letter Table Preview
 
-这是从 `review-master.db` 渲染出的最终 Response Letter Markdown 预览。数据库真源是 `response_thread_rows`。最终输出必须保持一条原始 reviewer thread 对应一条 point-to-point 表格行。
+这是从 `revision-master.db` 渲染出的最终 Response Letter Markdown 预览。数据库真源是 `response_thread_rows`。最终输出必须保持一条原始 reviewer thread 对应一条 point-to-point 表格行。
 
 ## reviewer_1
 

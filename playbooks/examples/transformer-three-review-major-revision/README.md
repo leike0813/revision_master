@@ -1,6 +1,6 @@
 # Transformer Three-Review Major Revision Example
 
-这是仓库里最完整的 `review-master` 样例包，用来演示当前合同下的复杂 major revision 流程。
+这是仓库里最完整的 `revision-master` 样例包，用来演示当前合同下的复杂 major revision 流程。
 
 包含内容：
 

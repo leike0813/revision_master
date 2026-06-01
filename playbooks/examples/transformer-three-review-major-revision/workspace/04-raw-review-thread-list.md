@@ -1,6 +1,6 @@
 # Raw Review Thread List
 
-这是从 `review-master.db` 渲染出的原始审稿意见块只读视图。数据库真源是 `raw_review_threads`。这是最终 response letter 的正式索引层，用户应优先在这里核对 reviewer 原始条目的顺序与边界。
+这是从 `revision-master.db` 渲染出的原始审稿意见块只读视图。数据库真源是 `raw_review_threads`。这是最终 response letter 的正式索引层，用户应优先在这里核对 reviewer 原始条目的顺序与边界。
 
 ## 原始线程表
 
